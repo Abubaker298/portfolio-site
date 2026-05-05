@@ -23,6 +23,10 @@ h1 span{color:var(--cyan);}
 .contact-info a:hover{color:#fff;border-bottom-color:var(--cyan);}
 .port-link{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1px;padding:5px 14px;border:1px solid rgba(0,229,255,.3);color:var(--cyan);text-decoration:none;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));transition:all .2s;margin-bottom:20px;background:rgba(0,229,255,.04);}
 .port-link:hover{background:rgba(0,229,255,.1);border-color:var(--cyan);}
+
+/* Print-only portfolio text line */
+.port-print{display:none;}
+
 .btn-dl{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:2px;padding:11px 22px;background:var(--cyan);color:var(--ink);font-weight:700;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:all .2s;cursor:pointer;display:inline-block;border:none;margin-bottom:28px;}
 .btn-dl:hover{background:#33eeff;box-shadow:0 0 20px rgba(0,229,255,.4);transform:translateY(-2px);}
 h2{font-family:'Bebas Neue',sans-serif;font-size:1.65rem;margin-top:32px;margin-bottom:14px;color:var(--white);border-bottom:1px solid var(--cyan-dim);padding-bottom:7px;letter-spacing:2px;display:flex;align-items:center;gap:12px;}
@@ -98,6 +102,19 @@ strong{color:rgba(240,244,255,.92);}
   }
   .container::before,.btn-dl,.rfooter,.port-link{display:none!important;}
 
+  /* Show portfolio link as plain text in print */
+  .port-print{
+    display:block!important;
+    font-family:'Segoe UI',Arial,sans-serif!important;
+    font-size:7pt!important;
+    color:#333!important;
+    margin-bottom:4px!important;
+  }
+  .port-print a{
+    color:#000!important;
+    text-decoration:none!important;
+  }
+
   .avail{background:none!important;border:.7px solid #999!important;color:#333!important;clip-path:none!important;border-radius:2px!important;font-size:6.5pt!important;padding:1px 6px!important;display:inline-block!important;}
   .avail-dot{display:none!important;}
 
@@ -148,6 +165,9 @@ strong{color:rgba(240,244,255,.92);}
   .proj-card{background:none!important;border:.7px solid #ccc!important;padding:5px 8px!important;clip-path:none!important;border-radius:2px!important;}
   .proj-card::before,.proj-live{display:none!important;}
 
+  /* Show live link as text in print */
+  .proj-live-print{display:block!important;font-family:'Segoe UI',Arial,sans-serif!important;font-size:6.8pt!important;color:#333!important;margin-top:2px!important;}
+
   .section{margin-bottom:0!important;}
   .columns .col h2{margin-top:6px!important;}
 
@@ -176,7 +196,11 @@ strong{color:rgba(240,244,255,.92);}
     <span>🐙 <a href="https://github.com/Abubaker298" target="_blank">github.com/Abubaker298</a></span>
   </div>
 
+  <!-- Visible on screen as styled button -->
   <a href="index.html" class="port-link">🎮 Portfolio — abubaker298.github.io/portfolio-site &nbsp;↗</a>
+
+  <!-- Visible only in print as plain text -->
+  <div class="port-print">🎮 Portfolio: <a href="https://abubaker298.github.io/portfolio-site">abubaker298.github.io/portfolio-site</a></div>
 
   <button class="btn-dl" onclick="window.print()">⬇ Download / Print PDF</button>
 
@@ -309,6 +333,8 @@ strong{color:rgba(240,244,255,.92);}
         <li><strong>Technical Highlights:</strong> Firestore real-time listeners, role-based access control, dynamic favicon badge notifications, PWA offline detection with auto-reconnect, and Cloudinary media uploads.</li>
       </ul>
       <a href="https://unity-work-os.web.app" target="_blank" class="proj-live"><span class="proj-live-dot"></span>&nbsp;Live: unity-work-os.web.app ↗</a>
+      <!-- Print fallback for live link -->
+      <div class="proj-live-print" style="display:none;">Live App: unity-work-os.web.app</div>
     </div>
   </div>
 
