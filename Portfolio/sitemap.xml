@@ -14,5 +14,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
+
+  <!-- Developer / Publisher Page -->
+  <url>
+    <loc>https://theabubaker.com/developer.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
